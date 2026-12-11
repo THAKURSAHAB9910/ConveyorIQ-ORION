@@ -1,47 +1,72 @@
-# CCTV-Style Demo & Physical Recording Guide — ConveyorIQ ORION
+# Phone Tabletop Demo Recording Guide — ConveyorIQ ORION
 
-## 1. CCTV-Style Camera Mounting & Scene Setup
-- **Elevated Oblique CCTV Angle:** Mount a fixed webcam, IP camera, or phone on a rigid tripod/bracket $1.2\text{–}2.5\text{ m}$ above the belt at a $25^\circ\text{–}60^\circ$ oblique angle (never $< 15^\circ$ grazing where tall items hide downstream items).
-- **Rigid Independent Mount:** Clamp the camera to a stationary frame/tripod **independent** of the vibrating conveyor bed.
-- **Static Background Anchors:** Keep $15\text{–}25\%$ of the frame outer border showing stationary floor markings, conveyor side rails, or support brackets so `CalibrationHealthMonitor` can separate real belt motion from camera vibration or bumps.
-- **Belt Texture & Lighting:** Use a visibly textured conveyor surface (ribbed/patterned belt, seam/cleat, or side roller ROIs) with steady flicker-free lighting and fast shutter ($\le 1/250\text{ s}$ for $0.5\text{–}1.5\text{ m/s}$ belts).
+A simple step-by-step guide to record a real CCTV-style demo video in ~10 minutes using your phone and process it with **ConveyorIQ ORION**.
 
-## 2. Calibration Before Recording
-1. Place a flat checkerboard on the belt **or** mark 4 measured rectangular corners on the conveyor surface (e.g., $2.0\text{ m} \times 0.6\text{ m}$ tape marks visible in the camera frame).
-2. Capture 1 empty-belt reference frame (`ref.png`) or record a 3-second empty-belt lead-in.
-3. Run calibration:
+---
+
+## Step 1 — Set Up a Simple Tabletop "Conveyor" (2 Minutes)
+* **Moving surface:** Lay a long strip of textured paper, newspaper, patterned cloth, or cardboard (~1.2 m long) flat across a table so you can pull it smoothly across the tabletop. *(Avoid plain glossy white paper—pattern/grain lets phase correlation and optical flow measure belt speed accurately.)*
+* **Calibration marks:** Place 4 small tape marks forming a measured rectangle on the strip zone (for example, `1.0 m` long × `0.35 m` wide) so you can click them during calibration.
+* **Test objects (4–6 varied items):** Grab everyday objects that contrast with the strip—for example: a small cardboard box, a bottle cap/can, a colored pouch/wallet, a marker, and two small cans/boxes placed touching each other.
+* **Lighting:** Turn on steady room/desk lighting without harsh glare directly on the strip.
+
+---
+
+## Step 2 — Position the Camera (CCTV Off-Angle)
+* Prop your phone (or external USB webcam) on a stack of books / tripod about `50–80 cm` above the table, tilted down at a **25°–40° off-angle** *(do not shoot 4K—set phone video to **1080p or 720p at 30 FPS** in landscape mode)*.
+* Make sure the moving strip runs left-to-right through the center of the frame, with **15–20% stationary tabletop visible on the outside edges** (this lets `CalibrationHealthMonitor` track static background anchors).
+* Lock focus/exposure on your phone (press and hold on the strip) and keep the phone stand steady.
+
+---
+
+## Step 3 — Record a 35–45 Second Sequence
+Hit **Record** on your phone and smoothly pull the strip across the table while feeding items through:
+* **0–10 s (Steady + Varied Objects):** Feed 2–3 different objects spaced unevenly while pulling the strip at a steady pace.
+* **10–20 s (Touching Objects):** Place 2 objects touching side-by-side / back-to-back on the moving strip.
+* **20–30 s (Stop/Restart + Slip/Stall):**
+  * Pull the strip, stop pulling completely for **3 seconds** (`STOPPED_CONFIRMED`), then start pulling again.
+  * Hold one object stationary with a finger/stick for 2–3 seconds while the strip moves underneath it (tests stall/slip detection).
+* **30–40 s (Lighting Change + Slight Camera Tap):** Briefly turn a desk lamp on/off (or cast a shadow), and gently nudge the phone stand once at the very end (`CAMERA_MOVED`).
+
+---
+
+## Step 4 — Copy the Video to Your PC
+Transfer the recorded phone video to:
+```text
+runs/raw_demo.mp4
+```
+
+---
+
+## Step 5 — Calibrate, Preview & Export the Annotated Video
+Open Command Prompt (`cmd.exe`) or PowerShell in the `ConveyorIQ-ORION` folder:
+
+1. **Calibrate from Frame 0 (click your 4 measured corners in order: Entry-Left, Exit-Left, Exit-Right, Entry-Right):**
    ```powershell
-   .\.venv\Scripts\python.exe scripts\calibrate_cli.py --image ref.png --mode rectangle --length-m 2.0 --width-m 0.6 --out-yaml configs\site_cal.yaml
+   .\.venv\Scripts\python.exe scripts\calibrate_cli.py --image runs\raw_demo.mp4 --mode rectangle --length-m 1.0 --width-m 0.35 --out-yaml configs\phone_cal.yaml
    ```
-4. Verify `reprojection_rmse_m <= 0.025` in the JSON output and copy the `calibration:` block into your site YAML profile.
+   Copy the generated `calibration:` section from `configs\phone_cal.yaml` into `configs\tabletop_phone.yaml`.
 
-## 3. Recommended CCTV Demo Recording Script (60–90 Seconds)
-Record a continuous single-take clip demonstrating all required Guardex Task 1 outputs and at least one challenging condition:
-1. **0–5 s (Empty Belt Lead-In):** Run textured belt empty to confirm independent conveyor speed (`m/s`) and `RUNNING_NOMINAL`.
-2. **5–25 s (Mixed Objects & Uneven Spacing):** Feed varied packages (cardboard box, bottle/can, polybag/pouch, irregular item) at uneven gaps, including **2 touching items**.
-3. **25–40 s (Stop & Restart — Challenging Condition):** Stop the conveyor for $\ge 3\text{ s}$ with packages stationary on the belt (`STOPPED_CONFIRMED`, objects preserved without disappearing), then restart.
-4. **40–55 s (Illumination Shift — Challenging Condition):** Toggle an overhead lamp or cast a shadow across the belt.
-5. **55–70 s (Optional Camera Bump):** Lightly tap the tripod/mount to verify `CAMERA_MOVED` detection and online recovery/invalidation.
-6. **Physical Ground Truth:** Measure true belt speed (stopwatch over known $1\text{–}2\text{ m}$ mark or tachometer) and manual item count for comparison against `summary_report.json` and `count_events.jsonl`.
+2. **Preview live window (press `q` to stop):**
+   ```powershell
+   .\.venv\Scripts\python.exe run.py run --config configs\tabletop_phone.yaml --source runs\raw_demo.mp4 --show
+   ```
 
-## 4. Generating & Verifying the Final Demo Video
-Run on a real CCTV recording (`view_mode: split` renders both Operator HUD and Engineering Metrology panel):
-```powershell
-.\.venv\Scripts\python.exe run.py run --config configs\site_profile.yaml --source demo_recording.mp4 --save-video runs\demo_overlay.mp4
-.\.venv\Scripts\python.exe scripts\replay_diagnostics.py --video runs\demo_overlay.mp4 --run-dir runs\site_out
-```
-Or inspect the published synthetic split-view demo simulation directly in the repository:
-- **Live Animated Simulation (GIF):** https://github.com/THAKURSAHAB9910/ConveyorIQ-ORION/blob/main/assets/demo/demo_simulation.gif
-- **Output Video (Split View MP4):** https://github.com/THAKURSAHAB9910/ConveyorIQ-ORION/blob/main/assets/demo/orion_demo_overlay.mp4 ([Direct MP4](https://github.com/THAKURSAHAB9910/ConveyorIQ-ORION/raw/main/assets/demo/orion_demo_overlay.mp4))
-- **Input Simulation Video:** https://github.com/THAKURSAHAB9910/ConveyorIQ-ORION/blob/main/assets/demo/orion_demo_conveyor.mp4 ([Direct MP4](https://github.com/THAKURSAHAB9910/ConveyorIQ-ORION/raw/main/assets/demo/orion_demo_conveyor.mp4))
+3. **Render and save the final annotated split-view video:**
+   ```powershell
+   .\.venv\Scripts\python.exe run.py run --config configs\tabletop_phone.yaml --source runs\raw_demo.mp4 --save-video runs\final_demo_annotated.mp4
+   ```
 
-Or regenerate locally via:
-```powershell
-.\.venv\Scripts\python.exe run.py demo
-```
+4. **Watch and verify that `Count`, `Conveyor: m/s`, and per-object `ID | m/s` overlays are clearly visible:**
+   ```powershell
+   start "" "runs\final_demo_annotated.mp4"
+   ```
 
-### Visual Output Checklist for Final Video
-Confirm the rendered overlay visibly displays all three core outputs on screen:
-- **Object Counting:** `Count: <N>` and `Throughput: <X>/min` in the top Operator HUD bar, plus the cyan calibrated counting boundary line (`gate_main`).
-- **Individual Object Speeds:** Bounding box + `ID <k> | <v> m/s` label above each tracked package (color-coded by `ValidityState`) and world-plane velocity/uncertainty in the right-hand Engineering panel.
-- **Independent Conveyor Speed:** `Conveyor: <v_belt> m/s (<ConveyorState>)` in the Operator HUD bar and `v_belt` + `SNR` + `Source` in the Engineering panel.
+*(Alternatively, inspect the pre-generated synthetic laboratory split-view demo at [assets/demo/orion_demo_overlay.mp4](https://github.com/THAKURSAHAB9910/ConveyorIQ-ORION/blob/main/assets/demo/orion_demo_overlay.mp4) or `.\.venv\Scripts\python.exe run.py demo`.)*
+
+---
+
+## Step 6 — Upload for Guardex Task 1
+* **Demo Video:** `runs/final_demo_annotated.mp4` (or `assets/demo/orion_demo_overlay.mp4`)
+* **Upload Your Code:** `ConveyorIQ-ORION_Guardex_Task1.zip`
+* **GitHub Link:** `https://github.com/THAKURSAHAB9910/ConveyorIQ-ORION`

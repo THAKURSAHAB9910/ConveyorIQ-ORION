@@ -1,0 +1,67 @@
+profile_name: tabletop_phone_demo
+deployment_hardware: cpu
+num_threads: 4
+
+camera:
+  source: runs/raw_demo.mp4
+  nominal_fps: 30.0
+  queue_size: 4
+  use_async_capture: false
+  camera_height_m: 0.7
+
+calibration:
+  method: known_distance_scale
+  calibration_version: v1.0.0
+  coordinate_system_name: tabletop_plane_meters
+  # Run scripts/calibrate_cli.py --image runs/raw_demo.mp4 --mode rectangle --length-m 1.0 --width-m 0.35 --out-yaml configs/phone_cal.yaml
+  # and replace these default corners with your recorded frame's 4 corners:
+  image_points_px:
+    - [160, 460]
+    - [1120, 460]
+    - [1040, 180]
+    - [240, 180]
+  world_points_m:
+    - [0.0, 0.0]
+    - [1.0, 0.0]
+    - [1.0, 0.35]
+    - [0.0, 0.35]
+  max_reprojection_error_m: 0.03
+  forward_direction_xy: [1.0, 0.0]
+
+conveyor:
+  section_id: tabletop_strip
+  mechanism: flat_belt
+  width_m: 0.35
+  belt_texture_rois_m:
+    - [0.10, 0.05, 0.90, 0.30]
+  belt_strip_resolution_px_per_m: 240.0
+  expected_max_speed_mps: 2.0
+  stop_speed_threshold_mps: 0.015
+
+perception:
+  backend: classical_hybrid
+  min_object_area_px: 300
+  contact_point_mode: bottom_center
+  enable_watershed_split: true
+  watershed_min_distance_px: 16
+
+tracking:
+  algorithm: metric_bytetrack
+  max_age_frames: 15
+  min_hits: 3
+  max_assoc_distance_m: 0.25
+  use_conveyor_motion_prior: true
+  velocity_window_s: 0.40
+
+counting_boundaries:
+  - boundary_id: gate_main
+    lane_id: lane_1
+    s_position_m: 0.55
+    hysteresis_m: 0.04
+    direction_mode: forward
+    min_track_travel_m: 0.14
+    min_track_hits: 3
+
+output_dir: runs/tabletop_demo
+enable_overlay: true
+view_mode: split
