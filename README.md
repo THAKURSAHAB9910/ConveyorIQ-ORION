@@ -94,15 +94,22 @@ Installation profiles live in [configs/](file:///d:/guardex%20vishesh1/ConveyorI
 ## 5. Synthetic Video Simulations & Demo Outputs
 ![ConveyorIQ ORION Operator and Engineering Split View](assets/demo/demo_preview.png)
 
+### Direct Demo Video Links
+- **Annotated Split-View Demo Video (Output):**
+  - GitHub Viewer: https://github.com/THAKURSAHAB9910/ConveyorIQ-ORION/blob/main/assets/demo/orion_demo_overlay.mp4
+  - Direct MP4 Download: https://github.com/THAKURSAHAB9910/ConveyorIQ-ORION/raw/main/assets/demo/orion_demo_overlay.mp4
+- **Synthetic Conveyor Input Video:**
+  - GitHub Viewer: https://github.com/THAKURSAHAB9910/ConveyorIQ-ORION/blob/main/assets/demo/orion_demo_conveyor.mp4
+  - Direct MP4 Download: https://github.com/THAKURSAHAB9910/ConveyorIQ-ORION/raw/main/assets/demo/orion_demo_conveyor.mp4
+
 ### Synthetic Input Simulations (`benchmarks/synthetic_conveyor.py`)
 All synthetic videos are 3D-projected oblique CCTV scenes (`960x540`, `30 FPS`, known camera pose `K, rvec, tvec` and per-frame ground truth):
-- **Demo Simulation Input:** [assets/demo/orion_demo_conveyor.mp4](assets/demo/orion_demo_conveyor.mp4) & [orion_demo_conveyor_gt.json](assets/demo/orion_demo_conveyor_gt.json)
-- **Ramp / Stop / Restart Stress Test:** [assets/simulations/oblique_ramp_stop.mp4](assets/simulations/oblique_ramp_stop.mp4) & [oblique_ramp_stop_gt.json](assets/simulations/oblique_ramp_stop_gt.json)
-- **Mid-Run Camera Bump Simulation:** [assets/simulations/camera_bump_midrun.mp4](assets/simulations/camera_bump_midrun.mp4) & [camera_bump_midrun_gt.json](assets/simulations/camera_bump_midrun_gt.json)
-- **Featureless Blank Belt Simulation:** [assets/simulations/featureless_belt.mp4](assets/simulations/featureless_belt.mp4) & [featureless_belt_gt.json](assets/simulations/featureless_belt_gt.json)
+- **Demo Simulation Input:** [orion_demo_conveyor.mp4](https://github.com/THAKURSAHAB9910/ConveyorIQ-ORION/blob/main/assets/demo/orion_demo_conveyor.mp4) & [orion_demo_conveyor_gt.json](assets/demo/orion_demo_conveyor_gt.json)
+- **Ramp / Stop / Restart Stress Test:** [oblique_ramp_stop.mp4](https://github.com/THAKURSAHAB9910/ConveyorIQ-ORION/blob/main/assets/simulations/oblique_ramp_stop.mp4) ([Direct MP4](https://github.com/THAKURSAHAB9910/ConveyorIQ-ORION/raw/main/assets/simulations/oblique_ramp_stop.mp4)) & [oblique_ramp_stop_gt.json](assets/simulations/oblique_ramp_stop_gt.json)
+- **Mid-Run Camera Bump Simulation:** [camera_bump_midrun.mp4](https://github.com/THAKURSAHAB9910/ConveyorIQ-ORION/blob/main/assets/simulations/camera_bump_midrun.mp4) ([Direct MP4](https://github.com/THAKURSAHAB9910/ConveyorIQ-ORION/raw/main/assets/simulations/camera_bump_midrun.mp4)) & [camera_bump_midrun_gt.json](assets/simulations/camera_bump_midrun_gt.json)
+- **Featureless Blank Belt Simulation:** [featureless_belt.mp4](https://github.com/THAKURSAHAB9910/ConveyorIQ-ORION/blob/main/assets/simulations/featureless_belt.mp4) ([Direct MP4](https://github.com/THAKURSAHAB9910/ConveyorIQ-ORION/raw/main/assets/simulations/featureless_belt.mp4)) & [featureless_belt_gt.json](assets/simulations/featureless_belt_gt.json)
 
-### Processed Demo Outputs (`python run.py demo`)
-- **Annotated Split-View Demo Video:** [assets/demo/orion_demo_overlay.mp4](assets/demo/orion_demo_overlay.mp4)
+### Processed Demo Telemetry (`python run.py demo`)
 - **Demo Summary Report:** [assets/demo/summary_report.json](assets/demo/summary_report.json)
 - **Crossing Event Provenance Log:** [assets/demo/count_events.jsonl](assets/demo/count_events.jsonl)
 
