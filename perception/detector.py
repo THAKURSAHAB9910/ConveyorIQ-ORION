@@ -114,12 +114,10 @@ class ClassicalHybridPerceptor(BaseObjectPerceptor):
             app_mask = ((diff_chroma > 13.0) | (diff_lum > 48.0) | ((diff_lum > 26.0) & (diff_chroma > 5.0))).astype(np.uint8) * 255
 
             if not conveyor_stopped:
-                bg_update = (fg_mask == 0) & (app_mask == 0) & roi_active
-                if np.any(bg_update):
+                bg_update_u8 = ((fg_mask == 0) & (app_mask == 0) & roi_active).astype(np.uint8) * 255
+                if cv2.countNonZero(bg_update_u8) > 0:
                     alpha = 0.04 if abs(delta_l_global) > 12.0 else 0.02
-                    self._belt_lab_ref[bg_update] = (
-                        (1.0 - alpha) * self._belt_lab_ref[bg_update] + alpha * lab[bg_update]
-                    )
+                    cv2.accumulateWeighted(lab, self._belt_lab_ref, alpha, mask=bg_update_u8)
             fg_mask = cv2.bitwise_or(fg_mask, app_mask)
 
         fg_mask = cv2.bitwise_and(fg_mask, roi_sub_mask)
