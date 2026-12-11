@@ -1,0 +1,19 @@
+{
+  "frames_processed": 270,
+  "total_count": 5,
+  "mean_fps": 24.35026130131105,
+  "mean_latency_ms": 41.06732111109455,
+  "p95_latency_ms": 64.40125499884743,
+  "peak_rss_mb": 128.96484375,
+  "mean_cpu_percent": 121.68214285714285,
+  "valid_belt_frames": 269,
+  "invalid_belt_frames": 1,
+  "camera_moved_events": 0,
+  "slip_events": 97,
+  "tracks_spawned": 7,
+  "id_switches_estimated": 0,
+  "mean_belt_speed_mps": 0.4505898786264513,
+  "throughput_per_min": 51.72413793103448,
+  "mean_spacing_m": 0.42810140302428457,
+  "output_dir": "runs\\demo_run\\outputs"
+}

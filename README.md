@@ -91,7 +91,16 @@ Installation profiles live in [configs/](file:///d:/guardex%20vishesh1/ConveyorI
 
 ---
 
-## 5. Additional Technical Documents
+## 5. Demo Output & Telemetry Artifacts
+![ConveyorIQ ORION Operator and Engineering Split View](assets/demo/demo_preview.png)
+
+- **Annotated Split-View Demo Video:** [assets/demo/orion_demo_overlay.mp4](assets/demo/orion_demo_overlay.mp4)
+- **Demo Summary Report:** [assets/demo/summary_report.json](assets/demo/summary_report.json)
+- **Crossing Event Provenance Log:** [assets/demo/count_events.jsonl](assets/demo/count_events.jsonl)
+
+---
+
+## 6. Additional Technical Documents
 - [Plan_of_Action.md](file:///d:/guardex%20vishesh1/ConveyorIQ-ORION/Plan_of_Action.md)
 - [Task_Explanation.md](file:///d:/guardex%20vishesh1/ConveyorIQ-ORION/Task_Explanation.md)
 - [Testing_and_Validation.md](file:///d:/guardex%20vishesh1/ConveyorIQ-ORION/Testing_and_Validation.md)
