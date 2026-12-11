@@ -1,0 +1,56 @@
+profile_name: curved_modular_conveyor
+deployment_hardware: cpu
+num_threads: 4
+
+camera:
+  source: 0
+  nominal_fps: 30.0
+  camera_height_m: 2.5
+
+calibration:
+  method: homography
+  calibration_version: v1.0.0
+  coordinate_system_name: curved_conveyor_plane_meters
+  image_points_px:
+    - [100, 460]
+    - [860, 460]
+    - [800, 120]
+    - [160, 120]
+  world_points_m:
+    - [0.0, 0.0]
+    - [2.0, 0.0]
+    - [2.0, 1.5]
+    - [0.0, 1.5]
+  path_waypoints_m:
+    - [0.0, 0.35]
+    - [1.0, 0.35]
+    - [1.45, 0.55]
+    - [1.65, 1.05]
+    - [1.65, 1.50]
+
+conveyor:
+  section_id: curved_modular_01
+  mechanism: curved
+  width_m: 0.60
+  pattern_pitch_m: 0.05
+  belt_texture_rois_m:
+    - [0.2, 0.15, 0.9, 0.55]
+
+perception:
+  backend: classical_hybrid
+  min_object_area_px: 400
+  contact_point_mode: bottom_center
+
+tracking:
+  algorithm: metric_bytetrack
+  min_hits: 4
+
+counting_boundaries:
+  - boundary_id: curve_exit_gate
+    lane_id: curved_lane
+    s_position_m: 1.75
+    hysteresis_m: 0.06
+
+output_dir: runs/curved
+enable_overlay: true
+view_mode: split

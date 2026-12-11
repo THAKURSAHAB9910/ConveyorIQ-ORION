@@ -1,0 +1,24 @@
+# Virtual environments & Python caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Runtime outputs, generated synthetic videos, and archives
+runs/
+*.mp4
+*.avi
+*.mkv
+*.zip
+backups/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

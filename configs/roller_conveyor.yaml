@@ -1,0 +1,54 @@
+profile_name: roller_conveyor_profile
+deployment_hardware: cpu
+num_threads: 4
+
+camera:
+  source: 0
+  nominal_fps: 30.0
+  camera_height_m: 2.2
+
+calibration:
+  method: known_distance_scale
+  calibration_version: v1.0.0
+  coordinate_system_name: roller_bed_plane_meters
+  image_points_px:
+    - [100, 440]
+    - [860, 440]
+    - [780, 150]
+    - [180, 150]
+  world_points_m:
+    - [0.0, 0.0]
+    - [2.0, 0.0]
+    - [2.0, 0.65]
+    - [0.0, 0.65]
+
+conveyor:
+  section_id: powered_roller_01
+  mechanism: powered_roller
+  width_m: 0.65
+  roller_radius_m: 0.025
+  roller_rois_px:
+    - [240, 260, 320, 320]
+    - [520, 260, 600, 320]
+  belt_strip_resolution_px_per_m: 220.0
+  stop_speed_threshold_mps: 0.02
+
+perception:
+  backend: classical_hybrid
+  min_object_area_px: 450
+  contact_point_mode: bottom_center
+
+tracking:
+  algorithm: metric_bytetrack
+  min_hits: 4
+  use_conveyor_motion_prior: true
+
+counting_boundaries:
+  - boundary_id: roller_gate
+    lane_id: main_lane
+    s_position_m: 1.0
+    hysteresis_m: 0.05
+
+output_dir: runs/roller
+enable_overlay: true
+view_mode: split

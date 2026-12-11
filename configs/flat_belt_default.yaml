@@ -1,0 +1,64 @@
+profile_name: flat_belt_industrial_default
+deployment_hardware: cpu
+num_threads: 4
+
+camera:
+  source: assets/demo_conveyor.mp4
+  nominal_fps: 30.0
+  queue_size: 4
+  use_async_capture: false
+  camera_height_m: 2.0
+
+calibration:
+  method: homography
+  calibration_version: v1.0.0
+  coordinate_system_name: conveyor_plane_meters
+  image_points_px:
+    - [120, 420]
+    - [840, 420]
+    - [760, 140]
+    - [200, 140]
+  world_points_m:
+    - [0.0, 0.0]
+    - [2.2, 0.0]
+    - [2.2, 0.7]
+    - [0.0, 0.7]
+  max_reprojection_error_m: 0.025
+  forward_direction_xy: [1.0, 0.0]
+
+conveyor:
+  section_id: main_flat_belt
+  mechanism: flat_belt
+  width_m: 0.7
+  belt_texture_rois_m:
+    - [0.15, 0.08, 1.95, 0.62]
+  belt_strip_resolution_px_per_m: 220.0
+  expected_max_speed_mps: 3.0
+  stop_speed_threshold_mps: 0.015
+
+perception:
+  backend: classical_hybrid
+  min_object_area_px: 350
+  contact_point_mode: bottom_center
+  enable_watershed_split: true
+
+tracking:
+  algorithm: metric_bytetrack
+  max_age_frames: 15
+  min_hits: 4
+  max_assoc_distance_m: 0.32
+  use_conveyor_motion_prior: true
+  velocity_window_s: 0.45
+
+counting_boundaries:
+  - boundary_id: gate_main
+    lane_id: lane_1
+    s_position_m: 1.1
+    hysteresis_m: 0.05
+    direction_mode: forward
+    min_track_travel_m: 0.18
+    min_track_hits: 4
+
+output_dir: runs/flat_belt
+enable_overlay: true
+view_mode: split
