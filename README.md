@@ -92,12 +92,16 @@ Installation profiles live in [configs/](file:///d:/guardex%20vishesh1/ConveyorI
 ---
 
 ## 5. Synthetic Video Simulations & Demo Outputs
-![ConveyorIQ ORION Operator and Engineering Split View](assets/demo/demo_preview.png)
+![ConveyorIQ ORION Live Simulation](assets/demo/demo_simulation.gif)
+
+*Live animated replay (`804x324`, 9 s real-time loop) showing Operator HUD (`Count`, `Throughput`, `Conveyor m/s`, `Health`) and Engineering Telemetry Panel (`Cal Version`, `FPS`, `SNR`, active tracks, and top-down metric plane).*
 
 ### Direct Demo Video Links
-- **Annotated Split-View Demo Video (Output):**
+- **Live Animated Simulation (Inline GIF):** https://github.com/THAKURSAHAB9910/ConveyorIQ-ORION/blob/main/assets/demo/demo_simulation.gif
+- **Annotated Split-View Demo Video (Output MP4):**
   - GitHub Viewer: https://github.com/THAKURSAHAB9910/ConveyorIQ-ORION/blob/main/assets/demo/orion_demo_overlay.mp4
   - Direct MP4 Download: https://github.com/THAKURSAHAB9910/ConveyorIQ-ORION/raw/main/assets/demo/orion_demo_overlay.mp4
+- **Still Split-View Keyframe:** [assets/demo/demo_preview.png](assets/demo/demo_preview.png)
 - **Synthetic Conveyor Input Video:**
   - GitHub Viewer: https://github.com/THAKURSAHAB9910/ConveyorIQ-ORION/blob/main/assets/demo/orion_demo_conveyor.mp4
   - Direct MP4 Download: https://github.com/THAKURSAHAB9910/ConveyorIQ-ORION/raw/main/assets/demo/orion_demo_conveyor.mp4

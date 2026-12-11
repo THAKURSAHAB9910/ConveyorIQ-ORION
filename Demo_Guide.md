@@ -30,8 +30,9 @@ Run on a real CCTV recording (`view_mode: split` renders both Operator HUD and E
 .\.venv\Scripts\python.exe run.py run --config configs\site_profile.yaml --source demo_recording.mp4 --save-video runs\demo_overlay.mp4
 .\.venv\Scripts\python.exe scripts\replay_diagnostics.py --video runs\demo_overlay.mp4 --run-dir runs\site_out
 ```
-Or inspect the published synthetic split-view demo video directly in the repository:
-- **Output Video (Split View):** https://github.com/THAKURSAHAB9910/ConveyorIQ-ORION/blob/main/assets/demo/orion_demo_overlay.mp4 ([Direct MP4](https://github.com/THAKURSAHAB9910/ConveyorIQ-ORION/raw/main/assets/demo/orion_demo_overlay.mp4))
+Or inspect the published synthetic split-view demo simulation directly in the repository:
+- **Live Animated Simulation (GIF):** https://github.com/THAKURSAHAB9910/ConveyorIQ-ORION/blob/main/assets/demo/demo_simulation.gif
+- **Output Video (Split View MP4):** https://github.com/THAKURSAHAB9910/ConveyorIQ-ORION/blob/main/assets/demo/orion_demo_overlay.mp4 ([Direct MP4](https://github.com/THAKURSAHAB9910/ConveyorIQ-ORION/raw/main/assets/demo/orion_demo_overlay.mp4))
 - **Input Simulation Video:** https://github.com/THAKURSAHAB9910/ConveyorIQ-ORION/blob/main/assets/demo/orion_demo_conveyor.mp4 ([Direct MP4](https://github.com/THAKURSAHAB9910/ConveyorIQ-ORION/raw/main/assets/demo/orion_demo_conveyor.mp4))
 
 Or regenerate locally via:
