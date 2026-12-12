@@ -102,17 +102,10 @@ Installation profiles live in [configs/](file:///d:/guardex%20vishesh1/ConveyorI
   - Direct MP4 Download: https://github.com/THAKURSAHAB9910/ConveyorIQ-ORION/raw/main/assets/demo/final_demo_annotated.mp4
   - Demo Telemetry: [raw_demo_summary.json](assets/demo/raw_demo_summary.json) | [raw_demo_count_events.jsonl](assets/demo/raw_demo_count_events.jsonl) | [configs/raw_demo.yaml](configs/raw_demo.yaml)
 - **Live Animated Preview (Inline GIF):** https://github.com/THAKURSAHAB9910/ConveyorIQ-ORION/blob/main/assets/demo/demo_simulation.gif
-- **Synthetic Demo Video (Output MP4):**
-  - GitHub Viewer: https://github.com/THAKURSAHAB9910/ConveyorIQ-ORION/blob/main/assets/demo/orion_demo_overlay.mp4
-  - Direct MP4 Download: https://github.com/THAKURSAHAB9910/ConveyorIQ-ORION/raw/main/assets/demo/orion_demo_overlay.mp4
-- **Synthetic Conveyor Input Video:**
-  - GitHub Viewer: https://github.com/THAKURSAHAB9910/ConveyorIQ-ORION/blob/main/assets/demo/orion_demo_conveyor.mp4
-  - Direct MP4 Download: https://github.com/THAKURSAHAB9910/ConveyorIQ-ORION/raw/main/assets/demo/orion_demo_conveyor.mp4
 - **Still Split-View Keyframe:** [assets/demo/demo_preview.png](assets/demo/demo_preview.png)
 
-### Synthetic Input Simulations (`benchmarks/synthetic_conveyor.py`)
-All synthetic videos are 3D-projected oblique CCTV scenes (`960x540`, `30 FPS`, known camera pose `K, rvec, tvec` and per-frame ground truth):
-- **Demo Simulation Input:** [orion_demo_conveyor.mp4](https://github.com/THAKURSAHAB9910/ConveyorIQ-ORION/blob/main/assets/demo/orion_demo_conveyor.mp4) & [orion_demo_conveyor_gt.json](assets/demo/orion_demo_conveyor_gt.json)
+### Synthetic Stress-Test Simulations (`benchmarks/synthetic_conveyor.py`)
+3D-projected oblique CCTV test scenes (`960x540`, `30 FPS`, known camera pose `K, rvec, tvec` and per-frame ground truth):
 - **Ramp / Stop / Restart Stress Test:** [oblique_ramp_stop.mp4](https://github.com/THAKURSAHAB9910/ConveyorIQ-ORION/blob/main/assets/simulations/oblique_ramp_stop.mp4) ([Direct MP4](https://github.com/THAKURSAHAB9910/ConveyorIQ-ORION/raw/main/assets/simulations/oblique_ramp_stop.mp4)) & [oblique_ramp_stop_gt.json](assets/simulations/oblique_ramp_stop_gt.json)
 - **Mid-Run Camera Bump Simulation:** [camera_bump_midrun.mp4](https://github.com/THAKURSAHAB9910/ConveyorIQ-ORION/blob/main/assets/simulations/camera_bump_midrun.mp4) ([Direct MP4](https://github.com/THAKURSAHAB9910/ConveyorIQ-ORION/raw/main/assets/simulations/camera_bump_midrun.mp4)) & [camera_bump_midrun_gt.json](assets/simulations/camera_bump_midrun_gt.json)
 - **Featureless Blank Belt Simulation:** [featureless_belt.mp4](https://github.com/THAKURSAHAB9910/ConveyorIQ-ORION/blob/main/assets/simulations/featureless_belt.mp4) ([Direct MP4](https://github.com/THAKURSAHAB9910/ConveyorIQ-ORION/raw/main/assets/simulations/featureless_belt.mp4)) & [featureless_belt_gt.json](assets/simulations/featureless_belt_gt.json)

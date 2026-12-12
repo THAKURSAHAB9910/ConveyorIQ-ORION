@@ -62,10 +62,9 @@ Open Command Prompt (`cmd.exe`) or PowerShell in the `ConveyorIQ-ORION` folder:
    start "" "runs\final_demo_annotated.mp4"
    ```
 
-*(Alternatively, inspect the published split-view demos directly in the repository:)*
+*(Alternatively, inspect the published split-view demo directly in the repository:)*
 - **Final Annotated Demo Video (MP4):** https://github.com/THAKURSAHAB9910/ConveyorIQ-ORION/blob/main/assets/demo/final_demo_annotated.mp4 ([Direct MP4](https://github.com/THAKURSAHAB9910/ConveyorIQ-ORION/raw/main/assets/demo/final_demo_annotated.mp4))
 - **Live Animated Preview (GIF):** https://github.com/THAKURSAHAB9910/ConveyorIQ-ORION/blob/main/assets/demo/demo_simulation.gif
-- **Synthetic Output Video (MP4):** https://github.com/THAKURSAHAB9910/ConveyorIQ-ORION/blob/main/assets/demo/orion_demo_overlay.mp4 ([Direct MP4](https://github.com/THAKURSAHAB9910/ConveyorIQ-ORION/raw/main/assets/demo/orion_demo_overlay.mp4))
 
 ---
 
