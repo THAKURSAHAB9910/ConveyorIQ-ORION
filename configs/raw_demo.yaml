@@ -3,7 +3,7 @@ deployment_hardware: cpu
 num_threads: 4
 
 camera:
-  source: runs/raw_demo.mp4
+  source: runs/demo_clean.mp4
   nominal_fps: 24.0
   queue_size: 4
   use_async_capture: false
@@ -13,41 +13,43 @@ calibration:
   method: homography
   calibration_version: v1.0.0
   coordinate_system_name: conveyor_plane_meters
-  # 4 white ring fiducials in 1280x720 (TL, TR, BR, BL)
+  # Full conveyor belt surface corners in 1280x720 (TL, TR, BR, BL)
   image_points_px:
-    - [437.0, 237.0]
-    - [904.0, 237.0]
-    - [953.0, 473.0]
-    - [355.0, 469.0]
-  world_points_m:
-    - [0.0, 0.0]
-    - [0.50, 0.0]
-    - [0.50, 0.30]
-    - [0.0, 0.30]
-  belt_roi_px:
-    - [20.0, 147.0]
-    - [1140.0, 153.0]
+    - [40.0, 148.0]
+    - [1100.0, 152.0]
     - [1220.0, 553.0]
     - [0.0, 547.0]
+  world_points_m:
+    - [0.0, 0.0]
+    - [1.20, 0.0]
+    - [1.20, 0.50]
+    - [0.0, 0.50]
+  belt_roi_px:
+    - [20.0, 170.0]
+    - [1120.0, 174.0]
+    - [1220.0, 535.0]
+    - [0.0, 530.0]
   max_reprojection_error_m: 0.03
   forward_direction_xy: [1.0, 0.0]
 
 conveyor:
   section_id: main_belt
   mechanism: flat_belt
-  width_m: 0.55
+  width_m: 0.50
   belt_texture_rois_m:
-    - [-0.15, 0.24, 0.65, 0.38]
+    - [0.10, 0.34, 1.10, 0.48]
   belt_strip_resolution_px_per_m: 260.0
   expected_max_speed_mps: 2.0
   stop_speed_threshold_mps: 0.015
 
 perception:
   backend: classical_hybrid
-  min_object_area_px: 1200
+  min_object_area_px: 2800
+  min_object_area_m2: 0.006
   contact_point_mode: bottom_center
   enable_watershed_split: true
-  watershed_min_distance_px: 24
+  watershed_min_distance_px: 38
+  mog2_var_threshold: 36.0
 
 tracking:
   algorithm: metric_bytetrack
@@ -60,11 +62,11 @@ tracking:
 counting_boundaries:
   - boundary_id: gate_main
     lane_id: lane_1
-    s_position_m: 0.25
-    n_range_m: [-0.25, 0.55]
-    hysteresis_m: 0.03
+    s_position_m: 0.60
+    n_range_m: [-0.05, 0.55]
+    hysteresis_m: 0.04
     direction_mode: both
-    min_track_travel_m: 0.12
+    min_track_travel_m: 0.14
     min_track_hits: 3
 
 uncertainty:

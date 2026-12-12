@@ -3,7 +3,7 @@
 > [!IMPORTANT]
 > **Validation Scope Separation:**
 > - **Physical Prototype Validation:** **NOT TESTED** — No live USB/webcam hardware feed with physical tachometer/stopwatch ground truth was evaluated.
-> - **Recorded Video Validation (`raw_demo.mp4`):** **PARTIALLY TESTED** — Executed end-to-end on `1280x720`, `24 FPS` (`240` frames) conveyor footage (`configs/raw_demo.yaml`) with mixed cardboard boxes, tin can, green pouch, belt stop/restart, and camera sway (`total_count: 6`, `valid_belt_frames: 238/240`, `19.09 FPS`, `52.39 ms` mean latency, `194.05 MB` RSS). External physical tachometer/ruler ground truth was not supplied for absolute error scoring.
+> - **Recorded Video Validation (`demo.mp4` / `raw_demo.mp4`):** **PARTIALLY TESTED** — Executed end-to-end on `1280x720`, `24 FPS` (`240` frames) conveyor footage (`configs/raw_demo.yaml`) with mixed cardboard boxes, tin can, green pouch, belt stop/restart, and camera sway (`total_count: 6`, `valid_belt_frames: 239/240`, `mean_belt_speed_mps: 0.2416 m/s`, `4.56 FPS` with split-view MP4 rendering, `205.96 MB` RSS). External physical tachometer/ruler ground truth was not supplied for absolute error scoring.
 > - **Factory / Industrial Validation:** **NOT TESTED** — No live plant camera feed or PLC shaft-encoder ground truth has been evaluated.
 > - **Laboratory Synthetic 3D-Projected Validation:** **TESTED** on a Windows CPU-only workstation (`AMD64`, `Intel64 Family 6 Model 141 Stepping 1, GenuineIntel`, 12 logical cores, Python `3.11.0`) at $960\times 540$, $30\text{ FPS}$ (`benchmarks/synthetic_conveyor.py`).
 
