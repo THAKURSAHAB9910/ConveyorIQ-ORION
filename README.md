@@ -91,20 +91,24 @@ Installation profiles live in [configs/](file:///d:/guardex%20vishesh1/ConveyorI
 
 ---
 
-## 5. Synthetic Video Simulations & Demo Outputs
-![ConveyorIQ ORION Live Simulation](assets/demo/demo_simulation.gif)
+## 5. Demo Outputs & Synthetic Video Simulations
+![ConveyorIQ ORION Live Demo](assets/demo/demo_simulation.gif)
 
-*Live animated replay (`804x324`, 9 s real-time loop) showing Operator HUD (`Count`, `Throughput`, `Conveyor m/s`, `Health`) and Engineering Telemetry Panel (`Cal Version`, `FPS`, `SNR`, active tracks, and top-down metric plane).*
+*Live animated replay (`640x278`, 10 s loop) showing Operator HUD (`Count`, `Throughput`, `Conveyor m/s`, `Health`) and Engineering Telemetry Panel (`Cal Version`, `FPS`, `SNR`, active tracks, and top-down metric plane).*
 
 ### Direct Demo Video Links
-- **Live Animated Simulation (Inline GIF):** https://github.com/THAKURSAHAB9910/ConveyorIQ-ORION/blob/main/assets/demo/demo_simulation.gif
-- **Annotated Split-View Demo Video (Output MP4):**
+- **Final Annotated Conveyor Demo Video (Output MP4):**
+  - GitHub Viewer: https://github.com/THAKURSAHAB9910/ConveyorIQ-ORION/blob/main/assets/demo/final_demo_annotated.mp4
+  - Direct MP4 Download: https://github.com/THAKURSAHAB9910/ConveyorIQ-ORION/raw/main/assets/demo/final_demo_annotated.mp4
+  - Demo Telemetry: [raw_demo_summary.json](assets/demo/raw_demo_summary.json) | [raw_demo_count_events.jsonl](assets/demo/raw_demo_count_events.jsonl) | [configs/raw_demo.yaml](configs/raw_demo.yaml)
+- **Live Animated Preview (Inline GIF):** https://github.com/THAKURSAHAB9910/ConveyorIQ-ORION/blob/main/assets/demo/demo_simulation.gif
+- **Synthetic Demo Video (Output MP4):**
   - GitHub Viewer: https://github.com/THAKURSAHAB9910/ConveyorIQ-ORION/blob/main/assets/demo/orion_demo_overlay.mp4
   - Direct MP4 Download: https://github.com/THAKURSAHAB9910/ConveyorIQ-ORION/raw/main/assets/demo/orion_demo_overlay.mp4
-- **Still Split-View Keyframe:** [assets/demo/demo_preview.png](assets/demo/demo_preview.png)
 - **Synthetic Conveyor Input Video:**
   - GitHub Viewer: https://github.com/THAKURSAHAB9910/ConveyorIQ-ORION/blob/main/assets/demo/orion_demo_conveyor.mp4
   - Direct MP4 Download: https://github.com/THAKURSAHAB9910/ConveyorIQ-ORION/raw/main/assets/demo/orion_demo_conveyor.mp4
+- **Still Split-View Keyframe:** [assets/demo/demo_preview.png](assets/demo/demo_preview.png)
 
 ### Synthetic Input Simulations (`benchmarks/synthetic_conveyor.py`)
 All synthetic videos are 3D-projected oblique CCTV scenes (`960x540`, `30 FPS`, known camera pose `K, rvec, tvec` and per-frame ground truth):

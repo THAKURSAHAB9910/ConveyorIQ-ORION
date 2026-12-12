@@ -62,11 +62,14 @@ Open Command Prompt (`cmd.exe`) or PowerShell in the `ConveyorIQ-ORION` folder:
    start "" "runs\final_demo_annotated.mp4"
    ```
 
-*(Alternatively, inspect the pre-generated synthetic laboratory split-view demo at [assets/demo/orion_demo_overlay.mp4](https://github.com/THAKURSAHAB9910/ConveyorIQ-ORION/blob/main/assets/demo/orion_demo_overlay.mp4) or `.\.venv\Scripts\python.exe run.py demo`.)*
+*(Alternatively, inspect the published split-view demos directly in the repository:)*
+- **Final Annotated Demo Video (MP4):** https://github.com/THAKURSAHAB9910/ConveyorIQ-ORION/blob/main/assets/demo/final_demo_annotated.mp4 ([Direct MP4](https://github.com/THAKURSAHAB9910/ConveyorIQ-ORION/raw/main/assets/demo/final_demo_annotated.mp4))
+- **Live Animated Preview (GIF):** https://github.com/THAKURSAHAB9910/ConveyorIQ-ORION/blob/main/assets/demo/demo_simulation.gif
+- **Synthetic Output Video (MP4):** https://github.com/THAKURSAHAB9910/ConveyorIQ-ORION/blob/main/assets/demo/orion_demo_overlay.mp4 ([Direct MP4](https://github.com/THAKURSAHAB9910/ConveyorIQ-ORION/raw/main/assets/demo/orion_demo_overlay.mp4))
 
 ---
 
 ## Step 6 — Upload for Guardex Task 1
-* **Demo Video:** `runs/final_demo_annotated.mp4` (or `assets/demo/orion_demo_overlay.mp4`)
+* **Demo Video:** `assets/demo/final_demo_annotated.mp4` (or `runs/final_demo_annotated.mp4`)
 * **Upload Your Code:** `ConveyorIQ-ORION_Guardex_Task1.zip`
 * **GitHub Link:** `https://github.com/THAKURSAHAB9910/ConveyorIQ-ORION`

@@ -14,8 +14,8 @@
 
 ## Functional & Reproducibility Verification
 - [x] `pytest -v` passes (`11 passed in 25.14 s`) after core code fixes
-- [x] `run.py demo` verifies all 3 outputs (unique count, individual object speeds, independent conveyor speed) and outputs `runs/demo_run/outputs/orion_demo_overlay.mp4`
-- [ ] Real physical / CCTV video recording: **Candidate to record & attach separately if required by submission portal** (see `Demo_Guide.md`)
+- [x] `run.py demo` & `configs/raw_demo.yaml` verify all 3 outputs (unique count, individual object speeds, independent conveyor speed) in `assets/demo/final_demo_annotated.mp4` and `assets/demo/orion_demo_overlay.mp4`
+- [x] Watermark-free annotated demo video ready (`assets/demo/final_demo_annotated.mp4`)
 
 ## Candidate Pre-Submit Actions (Manual — Do Not Automate)
 - [ ] Rewrite the two form-answer drafts in your own words
