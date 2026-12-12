@@ -104,21 +104,19 @@ Installation profiles live in [configs/](file:///d:/guardex%20vishesh1/ConveyorI
 - **Live Animated Preview (Inline GIF):** https://github.com/THAKURSAHAB9910/ConveyorIQ-ORION/blob/main/assets/demo/demo_simulation.gif
 - **Still Split-View Keyframe:** [assets/demo/demo_preview.png](assets/demo/demo_preview.png)
 
-### Synthetic Stress-Test Simulations (`benchmarks/synthetic_conveyor.py`)
-3D-projected oblique CCTV test scenes (`960x540`, `30 FPS`, known camera pose `K, rvec, tvec` and per-frame ground truth):
+### Synthetic 3D Physics Simulations (`benchmarks/synthetic_conveyor.py`)
+![ConveyorIQ ORION Synthetic 3D Simulation](assets/simulations/synthetic_simulation.gif)
+
+*3D-projected oblique CCTV test scenes (`960x540`, `30 FPS`, known camera pose `K, rvec, tvec` and per-frame ground truth) generated via `python run.py demo` and `python -m experiments.run_ablations`:*
 - **Ramp / Stop / Restart Stress Test:** [oblique_ramp_stop.mp4](https://github.com/THAKURSAHAB9910/ConveyorIQ-ORION/blob/main/assets/simulations/oblique_ramp_stop.mp4) ([Direct MP4](https://github.com/THAKURSAHAB9910/ConveyorIQ-ORION/raw/main/assets/simulations/oblique_ramp_stop.mp4)) & [oblique_ramp_stop_gt.json](assets/simulations/oblique_ramp_stop_gt.json)
 - **Mid-Run Camera Bump Simulation:** [camera_bump_midrun.mp4](https://github.com/THAKURSAHAB9910/ConveyorIQ-ORION/blob/main/assets/simulations/camera_bump_midrun.mp4) ([Direct MP4](https://github.com/THAKURSAHAB9910/ConveyorIQ-ORION/raw/main/assets/simulations/camera_bump_midrun.mp4)) & [camera_bump_midrun_gt.json](assets/simulations/camera_bump_midrun_gt.json)
 - **Featureless Blank Belt Simulation:** [featureless_belt.mp4](https://github.com/THAKURSAHAB9910/ConveyorIQ-ORION/blob/main/assets/simulations/featureless_belt.mp4) ([Direct MP4](https://github.com/THAKURSAHAB9910/ConveyorIQ-ORION/raw/main/assets/simulations/featureless_belt.mp4)) & [featureless_belt_gt.json](assets/simulations/featureless_belt_gt.json)
 
-### Processed Demo Telemetry (`python run.py demo`)
-- **Demo Summary Report:** [assets/demo/summary_report.json](assets/demo/summary_report.json)
-- **Crossing Event Provenance Log:** [assets/demo/count_events.jsonl](assets/demo/count_events.jsonl)
-
 ---
 
 ## 6. Additional Technical Documents
-- [Plan_of_Action.md](file:///d:/guardex%20vishesh1/ConveyorIQ-ORION/Plan_of_Action.md)
-- [Task_Explanation.md](file:///d:/guardex%20vishesh1/ConveyorIQ-ORION/Task_Explanation.md)
-- [Testing_and_Validation.md](file:///d:/guardex%20vishesh1/ConveyorIQ-ORION/Testing_and_Validation.md)
-- [Demo_Guide.md](file:///d:/guardex%20vishesh1/ConveyorIQ-ORION/Demo_Guide.md)
-- Detailed derivations & diagrams: [architecture.md](file:///d:/guardex%20vishesh1/ConveyorIQ-ORION/architecture.md) and [docs/](file:///d:/guardex%20vishesh1/ConveyorIQ-ORION/docs/physics_and_metrology.md)
+- [Plan_of_Action.md](Plan_of_Action.md)
+- [Task_Explanation.md](Task_Explanation.md)
+- [Testing_and_Validation.md](Testing_and_Validation.md)
+- [Demo_Guide.md](Demo_Guide.md)
+- Detailed derivations & diagrams: [architecture.md](architecture.md) and [docs/physics_and_metrology.md](docs/physics_and_metrology.md)
