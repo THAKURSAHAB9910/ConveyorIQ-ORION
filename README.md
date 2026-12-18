@@ -51,13 +51,16 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-*Note on constrained-RAM Windows hosts:* Set `OPENBLAS_NUM_THREADS=1`, `OMP_NUM_THREADS=1`, and `OPENCV_FFMPEG_THREADS=1` (already configured in [run.py](file:///d:/guardex%20vishesh1/ConveyorIQ-ORION/run.py) and [tests/conftest.py](file:///d:/guardex%20vishesh1/ConveyorIQ-ORION/tests/conftest.py)) to avoid multi-thread virtual memory spikes.
+*Note on constrained-RAM Windows hosts:* Set `OPENBLAS_NUM_THREADS=1`, `OMP_NUM_THREADS=1`, and `OPENCV_FFMPEG_THREADS=1` (already configured in [run.py](run.py) and [tests/conftest.py](tests/conftest.py)) to avoid multi-thread virtual memory spikes.
 
 ---
 
 ## 3. Execution
 
 ```powershell
+# 0. One-command run on ANY video (click 4 belt corners, no YAML editing needed)
+.\.venv\Scripts\python.exe run.py quick --source "path\to\any_video.mp4"
+
 # 1. Run unit & end-to-end verification tests
 .\.venv\Scripts\python.exe -m pytest -v
 
