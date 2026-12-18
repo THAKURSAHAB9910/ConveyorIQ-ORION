@@ -125,7 +125,11 @@ def run_quick(
                 min_track_hits=3,
             )
         ],
-        uncertainty=UncertaintyConfig(camera_moved_shift_px=12.0, camera_vibration_warn_px=5.0),
+        uncertainty=UncertaintyConfig(
+            camera_moved_shift_px=25.0,
+            camera_vibration_warn_px=8.0,
+            invalidate_on_unrecoverable_move=False,
+        ),
         output_dir=out_dir,
         enable_overlay=True,
         view_mode="split",

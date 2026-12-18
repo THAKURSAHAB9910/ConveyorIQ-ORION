@@ -160,7 +160,11 @@ class ConveyorIQPipeline:
                         self.health_mon.reset_reference(gray_u, roi_mask)
                         extra_events.append("CALIBRATION_AUTO_RECOVERED")
                     else:
-                        self.cal_mgr.invalidate(ValidityState.CAMERA_MOVED, "camera_shifted_without_recoverable_homography")
+                        if self.cfg.uncertainty.invalidate_on_unrecoverable_move:
+                            self.cal_mgr.invalidate(ValidityState.CAMERA_MOVED, "camera_shifted_without_recoverable_homography")
+                        else:
+                            # Exploratory/panning mode: reset reference anchor frame so counting & belt speed continue with warning
+                            self.health_mon.reset_reference(gray_u, roi_mask)
 
                 # 2. General object perception (use previous conveyor stop state to gate MOG2 adaptation)
                 prev_stopped = getattr(self, "_last_belt_stopped", False)

@@ -110,6 +110,7 @@ class UncertaintyConfig(BaseModel):
     min_feature_quality: float = Field(default=0.25, ge=0.0, le=1.0)
     camera_moved_shift_px: float = Field(default=4.5, gt=0.5)
     camera_vibration_warn_px: float = Field(default=2.0, gt=0.1)
+    invalidate_on_unrecoverable_move: bool = True
     min_sharpness_laplacian: float = Field(default=15.0, ge=0.0)
     slip_threshold_mps: float = Field(default=0.12, gt=0.0)
 
