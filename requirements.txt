@@ -7,5 +7,5 @@ psutil>=5.9
 fastapi>=0.110
 uvicorn>=0.27
 pytest>=8.0
-# Optional CPU neural inference runtime (enabled when ONNX detector profile is selected)
-onnxruntime>=1.17
+# Optional CPU neural inference runtime (uncomment if using perception.backend: onnx)
+# onnxruntime>=1.17
